@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Face Recognition Access Control System</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="landing-container">
+        <div class="hero-section">
+            <div class="hero-content">
+                <h1>🔐 AI Face Recognition</h1>
+                <h2>Access Control System</h2>
+                <p class="tagline">Secure. Fast. Intelligent.</p>
+            </div>
+        </div>
+
+        <div class="cards-container">
+            <div class="role-card admin-card">
+                <div class="card-icon">👨‍💼</div>
+                <h3>Admin Portal</h3>
+                <p>Manage employees, register new users, and monitor access logs</p>
+                <button onclick="goToAdminLogin()" class="btn-primary">Admin Login</button>
+            </div>
+
+            <div class="role-card employee-card">
+                <div class="card-icon">👤</div>
+                <h3>Employee Portal</h3>
+                <p>Quick face recognition login for registered employees</p>
+                <button onclick="goToEmployeeLogin()" class="btn-success">Employee Login</button>
+            </div>
+        </div>
+
+        <footer>
+            <p>© 2025 AI Enhanced Access Control System | College Project</p>
+        </footer>
+    </div>
+
+    <script>
+        function goToAdminLogin() {
+            window.location.href = 'admin/login.html';
+        }
+
+        function goToEmployeeLogin() {
+            window.location.href = 'employee/login.html';
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+# Python virtual environments
+backend/facegate_env/
+venv/
+env/
+
+# Python cache and compiled files
+__pycache__/
+*.pyc
+
+# Node modules for frontend
+frontend/node_modules/
+
+# System / editor files
+.DS_Store
+*.log
+
+# Environment variables
+.env

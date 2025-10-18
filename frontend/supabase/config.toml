@@ -1,0 +1,4 @@
+project_id = "ozbrctpokdpgcfqbcvbb"
+
+[functions.facial-auth]
+verify_jwt = false

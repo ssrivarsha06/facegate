@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Face Login</title>
+    <link rel="stylesheet" href="../css/styles.css">
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .login-wrapper {
+            max-width: 600px;
+            width: 100%;
+        }
+
+        .instructions {
+            background: #e3f2fd;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .instructions h3 {
+            color: #1976d2;
+            margin-bottom: 10px;
+        }
+
+        .instructions ul {
+            margin-left: 20px;
+            color: #555;
+        }
+
+        .instructions li {
+            margin: 5px 0;
+        }
+
+        .status-box {
+            margin-top: 30px;
+            padding: 20px;
+            border-radius: 12px;
+            display: none;
+        }
+
+        .status-box.success {
+            background: #d4edda;
+            border: 2px solid #28a745;
+        }
+
+        .status-box.error {
+            background: #f8d7da;
+            border: 2px solid #dc3545;
+        }
+
+        .status-icon {
+            font-size: 48px;
+            margin-bottom: 10px;
+        }
+
+        .status-title {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .employee-info {
+            margin-top: 20px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            text-align: left;
+        }
+
+        .employee-info p {
+            margin: 8px 0;
+            color: #555;
+        }
+
+        .employee-info strong {
+            color: #333;
+        }
+
+        .back-link {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .back-link a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .back-link a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="login-wrapper">
+        <div class="container">
+            <h1 style="text-align: center;">🔐 Face Recognition Login</h1>
+            <p style="text-align: center; color: #666; margin-bottom: 20px;">Verify your identity using facial recognition</p>
+
+            <div class="instructions">
+                <h3>Instructions:</h3>
+                <ul>
+                    <li>Click "Start Camera" to begin</li>
+                    <li>Look directly at the camera</li>
+                    <li>Ensure good lighting</li>
+                    <li>Remove sunglasses or masks</li>
+                    <li>Click "Verify Face" when ready</li>
+                </ul>
+            </div>
+
+            <div class="camera-container">
+                <video id="video" autoplay></video>
+                <canvas id="canvas"></canvas>
+                <img id="preview" class="preview-image" alt="Preview">
+            </div>
+
+            <div class="button-group" style="justify-content: center; margin-top: 20px;">
+                <button id="startCameraBtn" class="btn-primary">📷 Start Camera</button>
+                <button id="verifyBtn" class="btn-success" style="display: none;">✅ Verify Face</button>
+                <button id="retryBtn" class="btn-secondary" style="display: none;">🔄 Try Again</button>
+            </div>
+
+            <div class="loading" id="loading">
+                <div class="spinner"></div>
+                <p style="color: #667eea; font-weight: 600;">Verifying your identity...</p>
+            </div>
+
+            <div class="status-box" id="statusBox">
+                <div class="status-icon" id="statusIcon" style="text-align: center;"></div>
+                <div class="status-title" id="statusTitle" style="text-align: center;"></div>
+                <div class="status-message" id="statusMessage" style="text-align: center;"></div>
+                <div class="employee-info" id="employeeInfo"></div>
+            </div>
+
+            <div class="back-link">
+                <a href="../index.html">← Back to Home</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="../config.js"></script>
+    <script src="../js/camera.js"></script>
+    <script src="employee.js"></script>
+</body>
+</html>
